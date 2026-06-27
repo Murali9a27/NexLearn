@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Tailwind v4 CSS-first config */
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-neutral-50 text-neutral-900; }
+}
+
+/*
+ * Tailwind v4 note: @apply inside @layer components can only reference
+ * built-in utilities, not other custom classes. So btn-primary cannot
+ * @apply btn — we inline the shared styles instead, or use @utility.
+ */
+
+@utility input {
+  @apply w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm
+         placeholder:text-neutral-400 focus:border-brand-500 focus:outline-none
+         focus:ring-2 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-neutral-100;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-neutral-800;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+         transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+         transition-colors disabled:cursor-not-allowed disabled:opacity-60
+         bg-brand-600 text-white hover:bg-brand-700;
+}
+
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+         transition-colors disabled:cursor-not-allowed disabled:opacity-60
+         text-neutral-700 hover:bg-neutral-100;
+}
+
+@utility card {
+  @apply rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm;
+}
